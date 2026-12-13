@@ -20,6 +20,8 @@ models, backend code, routes, doctypes and the internal app name
 | `frontend/src/components/SearchBar.vue` | Hide the search dialog's Help (docs) button. | check before merging |
 | `frontend/src/utils/getStartedConfig.ts` | Drop the docs links from Get Started. | check before merging |
 | `frontend/src/components/ShortcutsHelper.vue` | Drop the F1 "Open documentation" row. | check before merging |
+| `frontend/src/branding/SalesContact.vue` | **New.** "For sales" WhatsApp and email block; the contact itself is `SALES_CONTACT` in `brand.ts`. | none (new) |
+| `frontend/src/components/Sidebar.vue` | +3 lines: shows `SalesContact` above "Hide sidebar". | check before merging |
 | `frappe_books/public/pwa/manifest.json` | `name`, `short_name`. | 1 commit / 6 months |
 | `frappe_books/public/books-icon.png` | Logo (desk apps screen), swapped in place. | 1 commit / 6 months |
 | `frappe_books/public/pwa/icon.svg` | Favicon / PWA icon, swapped in place. | 1 commit / 6 months |
@@ -83,7 +85,9 @@ Set on the site, so redo them on a new site (`bench --site <site> console`):
 - System Settings: `app_name` = `Sohan ERP`, `default_app` = `frappe_books`
   (users land on `/books` after login).
 - Website Settings: `app_name` = `Sohan ERP`, `footer_powered` = `© Sohan ERP`
-  (replaces "Built on Frappe" on the login page), `favicon`, `app_logo`,
+  (replaces "Built on Frappe" on the login page; it holds the "For sales"
+  WhatsApp and email links), `copyright` = `Sohan ERP`, `show_footer_on_login` = 1,
+  `favicon`, `app_logo`,
   `splash_image` = the Sohan ERP icons, `disable_signup` = 1.
 - Navbar Settings: `app_logo`.
 

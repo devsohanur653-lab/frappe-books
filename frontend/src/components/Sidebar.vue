@@ -36,6 +36,7 @@
     </FrappeScrollArea>
 
     <div class="flex-shrink-0 px-2 py-2">
+      <SalesContact />
       <FrappeSidebarItem
         :label="t`Hide sidebar`"
         @click="() => toggleSidebar()"
@@ -67,6 +68,7 @@ import {
   type DropdownOptions,
 } from 'frappe-ui';
 import { getAppMenuItems, openDocumentation } from 'src/utils/appMenu';
+import SalesContact from 'src/branding/SalesContact.vue';
 import { useCompanyIdentity } from 'src/utils/company';
 import { shortcutsKey } from 'src/utils/injectionKeys';
 import { getSidebarConfig } from 'src/utils/sidebarConfig';
@@ -92,6 +94,7 @@ export default defineComponent({
     FrappeKeyboardShortcutsDialog,
     FrappeScrollArea,
     ShortcutsHelper,
+    SalesContact,
   },
   setup() {
     return { shortcuts: inject(shortcutsKey), ...useCompanyIdentity() };
