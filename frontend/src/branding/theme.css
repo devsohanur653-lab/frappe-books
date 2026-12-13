@@ -1,0 +1,89 @@
+/*
+  Sohan ERP white-label theme.
+
+  Overrides frappe-ui's semantic color tokens (CSS custom properties emitted by
+  frappe-ui/tailwind's plugin on `:root` and `[data-theme="dark"]`). Nothing in
+  the components changes: every class keeps its token name, only the token's
+  value differs. Imported right after frappe-ui's stylesheet in
+  src/styles/index.css, so these declarations win by source order.
+
+  See BRANDING.md for the full list of overridden tokens.
+*/
+
+:root {
+  /* Brand palette */
+  --brand-primary: #2563eb; /* blue-600 */
+  --brand-primary-hover: #1d4ed8; /* blue-700 */
+  --brand-primary-active: #1e40af; /* blue-800 */
+  --brand-primary-subtle: #eff6ff; /* blue-50, surface tint */
+  --brand-primary-subtle-hover: #dbeafe; /* blue-100 */
+  --brand-primary-subtle-active: #bfdbfe; /* blue-200 */
+  --brand-secondary: #64748b; /* slate-500 */
+
+  /* frappe-ui's untouched neutrals, kept for the elements restored below. */
+  --brand-neutral-8: oklch(0.439 0 0);
+  --brand-neutral-9: oklch(0.341 0 0);
+  --brand-neutral-10: oklch(0.205 0 0);
+
+  /*
+    Primary accent. frappe-ui draws its primary (solid gray) buttons, checked
+    checkboxes, radios and switches, solid badges, progress bars, the selected
+    calendar day and the active sidebar-rail marker with surface-gray-10/9/8.
+  */
+  --surface-gray-10: var(--brand-primary);
+  --surface-gray-9: var(--brand-primary-hover);
+  --surface-gray-8: var(--brand-primary-active);
+
+  /* Blue-themed controls (theme="blue" buttons, links, info badges). */
+  --surface-blue-1: var(--brand-primary-subtle);
+  --surface-blue-2: var(--brand-primary-subtle);
+  --surface-blue-3: var(--brand-primary-subtle-hover);
+  --surface-blue-4: var(--brand-primary-subtle-active);
+  --surface-blue-6: var(--brand-primary);
+  --surface-blue-7: var(--brand-primary-hover);
+  --surface-blue-8: var(--brand-primary-active);
+  --ink-blue-5: var(--brand-primary);
+  --ink-blue-link: var(--brand-primary);
+  --outline-blue-1: var(--brand-primary-subtle-active);
+  --outline-blue-4: var(--brand-primary);
+
+  /* Focus ring in the brand blue (blue-300 at 90%). */
+  --focus-outline-default: 2px solid #93c5fde5;
+
+  /* Secondary (muted) text. */
+  --ink-gray-5: var(--brand-secondary);
+}
+
+[data-theme='dark'] {
+  /*
+    In dark mode frappe-ui's primary is a light fill with dark text
+    (text-ink-base), so the brand blue is lightened to keep that text legible.
+  */
+  --brand-neutral-8: oklch(0.754 0 0);
+  --brand-neutral-9: oklch(0.885 0 0);
+  --brand-neutral-10: oklch(0.979 0 0);
+
+  --surface-gray-10: #60a5fa; /* blue-400 */
+  --surface-gray-9: #3b82f6; /* blue-500 */
+  --surface-gray-8: var(--brand-primary);
+
+  --surface-blue-6: var(--brand-primary);
+  --surface-blue-7: var(--brand-primary-hover);
+  --surface-blue-8: var(--brand-primary-active);
+  --ink-blue-5: #60a5fa;
+  --ink-blue-link: #60a5fa;
+
+  --focus-outline-default: 3px solid #1e40afcc;
+}
+
+/*
+  Tooltips and toasts also use surface-gray-10/9/8, as a neutral dark chip.
+  Give them their original neutrals back so they do not turn blue.
+*/
+[data-slot='bubble'],
+[data-slot='arrow'],
+[data-sonner-toast] {
+  --surface-gray-10: var(--brand-neutral-10);
+  --surface-gray-9: var(--brand-neutral-9);
+  --surface-gray-8: var(--brand-neutral-8);
+}
