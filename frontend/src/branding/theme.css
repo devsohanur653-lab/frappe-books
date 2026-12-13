@@ -47,9 +47,6 @@
   --outline-blue-1: var(--brand-primary-subtle-active);
   --outline-blue-4: var(--brand-primary);
 
-  /* Focus ring in the brand blue (blue-300 at 90%). */
-  --focus-outline-default: 2px solid #93c5fde5;
-
   /* Secondary (muted) text. */
   --ink-gray-5: var(--brand-secondary);
 }
@@ -72,8 +69,30 @@
   --surface-blue-8: var(--brand-primary-active);
   --ink-blue-5: #60a5fa;
   --ink-blue-link: #60a5fa;
+}
 
-  --focus-outline-default: 3px solid #1e40afcc;
+/*
+  Sidebar: the open page is a solid brand-blue row with white text and icon,
+  and the others take a light blue tint on hover. frappe-ui marks each row with
+  data-slot="sidebar-item" and data-state="active" | "inactive"; the row's own
+  classes are left alone and only the tokens they read change inside it.
+*/
+[data-slot='sidebar-item'][data-state='active'] {
+  --surface-elevation-3: var(--brand-primary);
+  --ink-gray-8: #fff;
+  --ink-gray-6: #fff;
+  --ink-gray-4: #dbeafe;
+  box-shadow: none;
+}
+
+[data-slot='sidebar-item'][data-state='inactive']:hover {
+  --surface-gray-2: var(--brand-primary-subtle-hover);
+  --ink-gray-6: var(--brand-primary-hover);
+}
+
+[data-theme='dark'] [data-slot='sidebar-item'][data-state='inactive']:hover {
+  --surface-gray-2: #1e3a8a; /* blue-900 */
+  --ink-gray-6: #bfdbfe; /* blue-200 */
 }
 
 /*
