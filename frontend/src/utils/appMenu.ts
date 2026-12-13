@@ -4,6 +4,7 @@ import { fyo } from 'src/initFyo';
 import { call } from 'src/web/api';
 import { docsPathRef } from './refs';
 import { deskTheme, setDeskTheme, type DeskTheme } from './theme';
+import { SHOW_APPS_SCREEN, SHOW_UPSTREAM_DOCS } from 'src/branding/brand';
 
 /** Phones have no keyboard shortcuts, so they pass no `openShortcuts`. */
 export function getAppMenuItems(openShortcuts?: () => void): DropdownOptions {
@@ -24,11 +25,15 @@ export function getAppMenuItems(openShortcuts?: () => void): DropdownOptions {
       group: version ? t`Frappe Books ${version}` : t`Help`,
       hideLabel: !version,
       options: [
-        {
-          label: t`Documentation`,
-          icon: 'lucide-circle-help',
-          onClick: openDocumentation,
-        },
+        ...(SHOW_UPSTREAM_DOCS
+          ? [
+              {
+                label: t`Documentation`,
+                icon: 'lucide-circle-help',
+                onClick: openDocumentation,
+              },
+            ]
+          : []),
         ...shortcuts,
       ],
     },
@@ -41,11 +46,15 @@ export function getAppMenuItems(openShortcuts?: () => void): DropdownOptions {
           icon: 'lucide-sun-moon',
           submenu: getThemeItems(),
         },
-        {
-          label: t`Apps`,
-          icon: 'lucide-layout-grid',
-          onClick: () => window.location.assign('/apps'),
-        },
+        ...(SHOW_APPS_SCREEN
+          ? [
+              {
+                label: t`Apps`,
+                icon: 'lucide-layout-grid',
+                onClick: () => window.location.assign('/apps'),
+              },
+            ]
+          : []),
         { label: t`Log out`, icon: 'lucide-log-out', onClick: logOut },
       ],
     },
@@ -66,6 +75,7 @@ function getThemeItems(): DropdownOptions {
 }
 
 export function openDocumentation() {
+  if (!SHOW_UPSTREAM_DOCS) return;
   window.open(
     'https://docs.frappe.io/' + (docsPathRef.value || 'books'),
     '_blank',

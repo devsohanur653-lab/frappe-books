@@ -21,6 +21,7 @@
 <script lang="ts">
 import { t } from 'fyo';
 import { ShortcutKey } from 'src/utils/ui';
+import { SHOW_UPSTREAM_DOCS } from 'src/branding/brand';
 import { defineComponent } from 'vue';
 import ShortcutKeys from './ShortcutKeys.vue';
 
@@ -53,10 +54,9 @@ export default defineComponent({
             shortcut: [ShortcutKey.shift, 'H'],
             description: t`Toggle sidebar`,
           },
-          {
-            shortcut: ['F1'],
-            description: t`Open documentation`,
-          },
+          ...(SHOW_UPSTREAM_DOCS
+            ? [{ shortcut: ['F1'], description: t`Open documentation` }]
+            : []),
         ],
       },
       {

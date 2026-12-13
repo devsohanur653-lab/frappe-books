@@ -3,9 +3,10 @@ import { ModelNameEnum } from 'models/types';
 import { openSettings, routeTo } from './ui';
 import { GetStartedConfigItem } from './types';
 import { routeFilters } from './filters';
+import { SHOW_UPSTREAM_DOCS } from 'src/branding/brand';
 
 export function getGetStartedConfig(): GetStartedConfigItem[] {
-  return [
+  const config: GetStartedConfigItem[] = [
     {
       label: t`Organisation`,
       items: [
@@ -149,4 +150,10 @@ export function getGetStartedConfig(): GetStartedConfigItem[] {
       ],
     },
   ];
+  if (!SHOW_UPSTREAM_DOCS) {
+    for (const section of config) {
+      for (const item of section.items) delete item.documentation;
+    }
+  }
+  return config;
 }

@@ -127,6 +127,7 @@
               <FrappeKeyboardShortcut combo="Escape" /> {{ t`Close` }}
             </p>
             <FrappeButton
+              v-if="showDocs"
               size="xs"
               variant="ghost"
               icon-left="lucide-circle-help"
@@ -157,6 +158,7 @@
 <script lang="ts">
 import { shortcutsKey } from 'src/utils/injectionKeys';
 import { docsPathMap } from 'src/utils/misc';
+import { SHOW_UPSTREAM_DOCS } from 'src/branding/brand';
 import {
   SearchGroup,
   SearchItems,
@@ -212,6 +214,9 @@ export default defineComponent({
     };
   },
   computed: {
+    showDocs() {
+      return SHOW_UPSTREAM_DOCS;
+    },
     limitOptions() {
       return this.allowedLimits
         .filter(
