@@ -1,9 +1,10 @@
 # Sohan ERP branding
 
 This branch (`whitelabel/sohan-erp`) re-skins Frappe Books as **Sohan ERP**.
-It changes colours, logo and the user-facing app name only. Business logic,
-data models, backend code, routes, doctypes and the internal app name
-(`frappe_books`) are untouched, and no `.vue`/`.ts` component file is edited.
+It changes colours, logo and the user-facing app name, and hides links to the
+upstream documentation and the framework's apps screen. Business logic, data
+models, backend code, routes, doctypes and the internal app name
+(`frappe_books`) are untouched.
 
 ## Files
 
@@ -12,8 +13,13 @@ data models, backend code, routes, doctypes and the internal app name
 | `frontend/src/branding/theme.css` | **New.** All colour token overrides. | none (new) |
 | `frappe_books/translations/en.csv` | **New.** "Frappe Books"/"Books" UI strings → "Sohan ERP". | none (upstream removed this folder in Sep 2026) |
 | `BRANDING.md` | **New.** This file. | none (new) |
+| `frontend/src/branding/brand.ts` | **New.** `SHOW_UPSTREAM_DOCS`, `SHOW_APPS_SCREEN` switches (both `false`). | none (new) |
 | `frontend/src/styles/index.css` | +1 line: `@import '../branding/theme.css';` | ~20 commits / 6 months |
-| `frontend/index.html` | Window `<title>` and `apple-mobile-web-app-title`. | ~5 commits / 6 months |
+| `frontend/index.html` | Window `<title>` (`Sohan ERP`) and `apple-mobile-web-app-title`. | ~5 commits / 6 months |
+| `frontend/src/utils/appMenu.ts` | Hide the Documentation and Apps menu entries; `openDocumentation` (F1) does nothing. | check before merging |
+| `frontend/src/components/SearchBar.vue` | Hide the search dialog's Help (docs) button. | check before merging |
+| `frontend/src/utils/getStartedConfig.ts` | Drop the docs links from Get Started. | check before merging |
+| `frontend/src/components/ShortcutsHelper.vue` | Drop the F1 "Open documentation" row. | check before merging |
 | `frappe_books/public/pwa/manifest.json` | `name`, `short_name`. | 1 commit / 6 months |
 | `frappe_books/public/books-icon.png` | Logo (desk apps screen), swapped in place. | 1 commit / 6 months |
 | `frappe_books/public/pwa/icon.svg` | Favicon / PWA icon, swapped in place. | 1 commit / 6 months |
@@ -42,12 +48,18 @@ frappe-ui emits its colour tokens as CSS custom properties on `:root` and
 | `--surface-blue-6/7/8` | `#2563EB` / `#1D4ED8` / `#1E40AF` | same | `theme="blue"` solid buttons |
 | `--ink-blue-5`, `--ink-blue-link` | `#2563EB` | `#60A5FA` | Blue text and links |
 | `--outline-blue-1`, `--outline-blue-4` | `#BFDBFE`, `#2563EB` | (frappe-ui) | Blue outline buttons |
-| `--focus-outline-default` | `2px #93C5FD` | `3px #1E40AF` | Keyboard focus ring |
 | `--ink-gray-5` | `#64748B` (secondary) | (frappe-ui) | Muted / secondary text |
 
 Tooltips (`[data-slot=bubble]`, `[data-slot=arrow]`) and toasts
 (`[data-sonner-toast]`) also use `surface-gray-10/9/8`, so `theme.css`
 gives them back frappe-ui's neutral values and they stay dark grey.
+
+The sidebar's open page is a solid `#2563EB` row with white text and icon, and
+other rows tint light blue on hover. `theme.css` does this by re-valuing
+`--surface-elevation-3`, `--surface-gray-2` and `--ink-gray-*` inside
+`[data-slot=sidebar-item][data-state=active|inactive]` only.
+
+Input boxes and focus rings keep frappe-ui's neutral colours.
 
 Brand values live in `--brand-*` variables at the top of `theme.css`; change
 them there.
@@ -63,6 +75,21 @@ them there.
 - Upstream adds new "Books" strings from time to time. After a merge, run
   `grep -rn 'Frappe Books\|Books' frontend/src --include=*.vue --include=*.ts`
   and add any new user-facing ones to `en.csv`.
+
+## Site settings (not in git)
+
+Set on the site, so redo them on a new site (`bench --site <site> console`):
+
+- System Settings: `app_name` = `Sohan ERP`, `default_app` = `frappe_books`
+  (users land on `/books` after login).
+- Website Settings: `app_name` = `Sohan ERP`, `footer_powered` = `© Sohan ERP`
+  (replaces "Built on Frappe" on the login page), `favicon`, `app_logo`,
+  `splash_image` = the Sohan ERP icons, `disable_signup` = 1.
+- Navbar Settings: `app_logo`.
+
+What still shows the framework: the page source (`/assets/frappe/…`,
+`<meta name="generator">`, an HTML comment), `/api/method/…` URLs, the `sid`
+cookie, and the `/app` desk for System Managers.
 
 ## Updating from upstream
 
