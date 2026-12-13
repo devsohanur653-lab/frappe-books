@@ -1,9 +1,9 @@
 import { t } from 'fyo';
+import { SHOW_UPSTREAM_DOCS } from 'src/branding/brand';
 import { ModelNameEnum } from 'models/types';
 import { openSettings, routeTo } from './ui';
 import { GetStartedConfigItem } from './types';
 import { routeFilters } from './filters';
-import { SHOW_UPSTREAM_DOCS } from 'src/branding/brand';
 
 export function getGetStartedConfig(): GetStartedConfigItem[] {
   const config: GetStartedConfigItem[] = [
